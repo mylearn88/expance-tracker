@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ── Form field helpers ─────────────────────────────────────────────────── */
+.field {
+  @apply w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700
+    dark:bg-slate-800 dark:text-white text-sm focus:outline-none
+    focus:ring-2 focus:ring-indigo-400/40 focus:border-indigo-500 transition-colors;
+}
+.label-xs {
+  @apply block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider;
+}
+
+/* ── Micro-interactions ──────────────────────────────────────────────────── */
+
+/* Card lift on hover */
+.card-lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -6px rgba(0,0,0,0.12), 0 4px 10px -3px rgba(0,0,0,0.07);
+}
+
+/* Button ripple */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.35) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.btn-ripple:active::after {
+  transform: scale(2.5);
+  opacity: 1;
+  transition: none;
+}
+
+/* Smooth page transitions */
+main {
+  animation: pageFadeIn 0.25s ease;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
